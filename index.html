@@ -1,73 +1,252 @@
 <!-- GitHub Pages deployment -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Shopping Cart</title>
+    <title>TechZone - Online Shopping</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- Header -->
     <header>
+        <a href="admin.html" class="admin-home-link">
+    Admin Dashboard
+</a>
         <h1>TechZone Shopping Store</h1>
         <p>Shop Your Favorite Products</p>
     </header>
 
-    <section class="products-section">
-        <h2>Our Products</h2>
+    <main>
 
-        <div class="products-container">
+        <!-- Product Section -->
+        <section class="products-section">
+            <h2>Our Products</h2>
 
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
-                <h3>Wireless Headphones</h3>
-                <p>Price: ₹1,999</p>
-                <button onclick="addToCart(1)">Add to Cart</button>
+            <div class="filter-container">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search products..."
+                    oninput="filterProducts()"
+                >
+
+                <select
+                    id="categoryFilter"
+                    onchange="filterProducts()"
+                >
+                    <option value="All">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Furniture">Furniture</option>
+                </select>
             </div>
 
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Watch">
-                <h3>Smart Watch</h3>
-                <p>Price: ₹2,499</p>
-                <button onclick="addToCart(2)">Add to Cart</button>
+            <div
+                class="products-container"
+                id="products-container"
+            ></div>
+
+            <p id="no-products" class="no-products" hidden>
+                No products found!
+            </p>
+        </section>
+
+        <!-- Shopping Cart -->
+        <section class="cart-section">
+
+            <h2>Shopping Cart</h2>
+
+            <h3>
+                Total Items:
+                <span id="total-items">0</span>
+            </h3>
+
+            <div id="cart-items">
+                <p>Your cart is empty!</p>
             </div>
 
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=400" alt="Chair">
-                <h3>Modern Chair</h3>
-                <p>Price: ₹3,499</p>
-                <button onclick="addToCart(3)">Add to Cart</button>
+            <h2 class="total">
+                Total Amount: ₹<span id="total-amount">0</span>
+            </h2>
+
+            <button
+                id="checkout-btn"
+                class="checkout-btn"
+                onclick="openCheckout()"
+                disabled
+            >
+                Proceed to Checkout
+            </button>
+
+        </section>
+
+        <!-- Checkout Section -->
+        <section class="checkout-section" id="checkout-section" hidden>
+
+            <h2>Checkout & Billing</h2>
+
+            <form id="checkout-form">
+
+                <h3>Customer Details</h3>
+
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your full name"
+                        required
+                        minlength="3"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        placeholder="10-digit mobile number"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="customerAddress">Delivery Address</label>
+                    <textarea
+                        id="customerAddress"
+                        placeholder="Enter your complete delivery address"
+                        rows="4"
+                        required
+                        minlength="10"
+                    ></textarea>
+                </div>
+
+                <h3>Payment Method</h3>
+
+                <div class="payment-options">
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Cash on Delivery"
+                            checked
+                        >
+                        Cash on Delivery
+                    </label>
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="UPI (Demo)"
+                        >
+                        UPI (Demo Payment)
+                    </label>
+
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+
+                    <h3>Order Summary</h3>
+
+                    <div id="checkout-items"></div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>₹<span id="checkout-subtotal">0</span></span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery Charge</span>
+                        <span>₹<span id="delivery-charge">0</span></span>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-row grand-total">
+                        <span>Final Amount</span>
+                        <span>₹<span id="final-amount">0</span></span>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="place-order-btn">
+                    Place Order
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeCheckout()"
+                >
+                    Back to Shopping
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Order Confirmation -->
+        <section
+            class="confirmation-section"
+            id="confirmation-section"
+            hidden
+        >
+
+            <h2>Order Placed Successfully!</h2>
+
+            <p>Thank you for shopping with TechZone.</p>
+
+            <div class="confirmation-details">
+                <p>
+                    Order ID:
+                    <strong id="order-id"></strong>
+                </p>
+
+                <p>
+                    Customer:
+                    <strong id="order-customer"></strong>
+                </p>
+
+                <p>
+                    Payment Method:
+                    <strong id="order-payment"></strong>
+                </p>
+
+                <p>
+                    Total Paid:
+                    ₹<strong id="order-total"></strong>
+                </p>
             </div>
 
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Shoes">
-                <h3>Running Shoes</h3>
-                <p>Price: ₹1,799</p>
-                <button onclick="addToCart(4)">Add to Cart</button>
-            </div>
+            <button onclick="continueShopping()">
+                Continue Shopping
+            </button>
 
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400" alt="Camera">
-                <h3>Digital Camera</h3>
-                <p>Price: ₹5,999</p>
-                <button onclick="addToCart(5)">Add to Cart</button>
-            </div>
+        </section>
 
-        </div>
-    </section>
+    </main>
 
-    <section class="cart-section">
-        <h2>Shopping Cart</h2>
-
-        <h3>Total Items: <span id="total-items">0</span></h3>
-
-        <div id="cart-items">
-            <p>Your cart is empty!</p>
-        </div>
-
-        <h2>Total Amount: ₹<span id="total-amount">0</span></h2>
-    </section>
+    <footer>
+        <p>© 2026 TechZone Shopping Store. All Rights Reserved.</p>
+    </footer>
 
     <script src="script.js"></script>
 
