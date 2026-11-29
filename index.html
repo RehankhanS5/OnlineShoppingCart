@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>TechZone Shopping Store</h1>
+        <p>Shop Your Favorite Products</p>
+    </header>
+
+    <section class="products-section">
+        <h2>Our Products</h2>
+
+        <div class="products-container">
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
+                <h3>Wireless Headphones</h3>
+                <p>Price: ₹1,999</p>
+                <button onclick="addToCart(1)">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Watch">
+                <h3>Smart Watch</h3>
+                <p>Price: ₹2,499</p>
+                <button onclick="addToCart(2)">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=400" alt="Chair">
+                <h3>Modern Chair</h3>
+                <p>Price: ₹3,499</p>
+                <button onclick="addToCart(3)">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Shoes">
+                <h3>Running Shoes</h3>
+                <p>Price: ₹1,799</p>
+                <button onclick="addToCart(4)">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400" alt="Camera">
+                <h3>Digital Camera</h3>
+                <p>Price: ₹5,999</p>
+                <button onclick="addToCart(5)">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cart-section">
+        <h2>Shopping Cart</h2>
+
+        <h3>Total Items: <span id="total-items">0</span></h3>
+
+        <div id="cart-items">
+            <p>Your cart is empty!</p>
+        </div>
+
+        <h2>Total Amount: ₹<span id="total-amount">0</span></h2>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
