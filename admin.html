@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>TechZone Admin Dashboard</h1>
+        <p>Manage Orders, Customers and Sales</p>
+        <a href="index.html" class="admin-home-link">Back to Store</a>
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Dashboard Overview</h2>
+
+        <!-- Dashboard Statistics -->
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <p id="total-orders">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Sales</h3>
+                <p>₹<span id="total-sales">0</span></p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Customers</h3>
+                <p id="total-customers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Orders</h3>
+                <p id="pending-orders">0</p>
+            </div>
+
+        </div>
+
+        <!-- Orders Section -->
+        <section class="admin-orders">
+
+            <h2>Customer Orders</h2>
+
+            <div class="admin-filter">
+                <input
+                    type="text"
+                    id="orderSearch"
+                    placeholder="Search by order ID or customer..."
+                >
+
+                <select id="statusFilter">
+                    <option value="All">All Orders</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Products</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orders-table">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="no-orders" class="no-products" hidden>
+                No orders found!
+            </p>
+
+        </section>
+
+        <!-- Customer Details -->
+        <section class="admin-orders">
+
+            <h2>Customer Details</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Delivery Address</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customers-table">
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 TechZone Admin Panel</p>
+    </footer>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
